@@ -231,10 +231,14 @@
   // ---------- Repository (GitHub or GitLab) ----------
   const cfg = () => {
     const c = store.get('cb_gl', { platform: 'github', host: 'https://gitlab.com', project: 'ChoiceBetween/ChoiceBetween', branch: 'main' });
-    let token = ''; try { token = sessionStorage.getItem('cb_token') || localStorage.getItem('cb_token') || ''; } catch {}
+    let token = ''; try { token = sessionStorage.getItem('cb_token') || ''; } catch {}
     return { platform: 'github', ...c, token };
   };
+  let local = false; // true when running through scripts/serve.js on this computer
   const configured = () => { const c = cfg(); return c.project && c.token; };
+  let bundled = null; // articles included in the last build (read-only fallback)
+  const loadBundled = async () => bundled || (bundled = await (await fetch('articles.json', { cache: 'no-store' })).json());
+  const localApi = async (url, opts) => { const r = await fetch(url, { cache: 'no-store', ...opts }); if (!r.ok) await fail(r); return r.json(); };
   const fail = async (r) => {
     let m = r.status + ''; try { const j = await r.json(); m = j.message || j.error || m; if (typeof m === 'object') m = JSON.stringify(m); } catch {}
     const err = new Error(m); err.status = r.status; throw err;
@@ -257,18 +261,23 @@
     },
     // names of files in content/articles
     async list() {
+      if (local) return localApi('../api/articles');
+      if (!configured()) return (await loadBundled()).map((a) => a.slug + '.json');
       if (cfg().platform === 'github') return (await this.call(`/contents/content/articles?ref=${ref()}`)).map((t) => t.name);
       return (await this.call(`/repository/tree?path=content/articles&ref=${ref()}&per_page=100`)).map((t) => t.name);
     },
     // returns { text, sha } or null when the file does not exist
     async read(p) {
+      if (!local && !configured()) { const a = (await loadBundled()).find((x) => p === `content/articles/${x.slug}.json`); return a ? { text: JSON.stringify(a) } : null; }
       try {
+        if (local) return await localApi('../api/file?path=' + encodeURIComponent(p));
         if (cfg().platform === 'github') { const f = await this.call(`/contents/${p}?ref=${ref()}`); return { text: fromB64(f.content), sha: f.sha }; }
         const f = await this.call(`/repository/files/${encodeURIComponent(p)}?ref=${ref()}`); return { text: fromB64(f.content), sha: f.blob_id };
       } catch (e) { if (e.status === 404) return null; throw e; }
     },
     // writes: [{ path, b64 }] (article last), deletes: [path]
     async commit(message, writes, deletes = []) {
+      if (local) return localApi('../api/commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg().token }, body: JSON.stringify({ writes, deletes }) });
       const c = cfg();
       if (c.platform === 'github') {
         for (const w of writes) {
@@ -289,7 +298,6 @@
   };
   async function loadRemoteList() {
     const ul = $('remoteList');
-    if (!configured()) { ul.innerHTML = '<li class="hint">Connect your repository in settings to see published articles.</li>'; return; }
     try {
       const files = (await repo.list()).filter((n) => n.endsWith('.json')).map((n) => ({ name: n }));
       ul.innerHTML = '';
@@ -360,7 +368,7 @@
   }
   $('publishBtn').onclick = async () => {
     if (!validate()) return;
-    if (!configured()) { status('Add your repository details in settings first.', 'err'); return $('setDlg').showModal(); }
+    if (!configured()) { return status('Please sign in with your token again.', 'err'); }
     const btn = $('publishBtn'); btn.disabled = true; btn.textContent = 'Publishing...';
     try {
       const { json, files } = prepare();
@@ -372,12 +380,13 @@
       art = { ...BLANK(), ...json, _remote: true };
       const d = drafts(); delete d[json.slug]; store.set('cb_drafts', d); store.set('cb_current', null);
       loadIntoForm(); loadRemoteList();
-      status('Published. The site updates in a minute or two, once the build finishes.');
+      status(local ? 'Saved to your project and rebuilt. Commit and push to update the live site.' : 'Published. The site updates in a minute or two, once the build finishes.');
     } catch (e) {
       status('Publish failed: ' + e.message + (e.status === 401 ? ' (check your token)' : ''), 'err');
-    } finally { btn.disabled = false; btn.textContent = 'Publish to site'; }
+    } finally { btn.disabled = false; btn.textContent = publishLabel(); }
   };
   $('deleteBtn').onclick = async () => {
+    if (!configured()) { return status('Please sign in with your token again.', 'err'); }
     if (!art._remote || !confirm(`Delete "${art.title}" from the site? This cannot be undone from here.`)) return;
     try {
       await repo.commit(`Remove article: ${art.title}`, [], [`content/articles/${art.slug}.json`]);
@@ -396,23 +405,29 @@
   const syncPlatform = () => { $('hostRow').hidden = $('setPlatform').value !== 'gitlab'; };
   $('setPlatform').onchange = syncPlatform;
   $('openSettings').onclick = () => {
-    const c = cfg(); $('setPlatform').value = c.platform; $('setHost').value = c.host; syncPlatform(); $('setProject').value = c.project; $('setBranch').value = c.branch; $('setToken').value = c.token;
-    $('setRemember').checked = (() => { try { return !!localStorage.getItem('cb_token'); } catch { return false; } })();
+    const c = cfg(); $('setPlatform').value = c.platform; $('setHost').value = c.host; syncPlatform(); $('setProject').value = c.project; $('setBranch').value = c.branch;
     $('setDlg').showModal();
   };
   $('setForm').addEventListener('submit', (e) => {
     if (e.submitter && e.submitter.value !== 'ok') return;
     store.set('cb_gl', { platform: $('setPlatform').value, host: $('setHost').value.trim() || 'https://gitlab.com', project: $('setProject').value.trim().replace(/^\/|\/$/g, ''), branch: $('setBranch').value.trim() || 'main' });
-    const t = $('setToken').value.trim();
-    try { localStorage.removeItem('cb_token'); sessionStorage.removeItem('cb_token'); ($('setRemember').checked ? localStorage : sessionStorage).setItem('cb_token', t); } catch {}
     loadRemoteList();
   });
 
   $('newBtn').onclick = () => { if (confirm('Start a new article? Unsaved changes in this one will be lost.')) { art = BLANK(); store.set('cb_current', null); loadIntoForm(); clearStatus(); } };
 
+  const publishLabel = () => (local ? 'Save to project' : 'Publish to site');
+
   // ---------- start ----------
   const saved = store.get('cb_current', null);
   if (saved && saved.title !== undefined) art = { ...BLANK(), ...saved };
-  loadIntoForm(); loadRemoteList();
+  loadIntoForm();
+  (async () => {
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      try { local = !!(await localApi('../api/ping')).local; } catch {}
+    }
+    $('publishBtn').textContent = publishLabel();
+    loadRemoteList();
+  })();
   window.addEventListener('beforeunload', () => { readFormSoft(); store.set('cb_current', art); });
 })();

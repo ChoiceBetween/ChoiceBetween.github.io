@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src * data: blob:; connect-src 'self' https://api.github.com https://gitlab.com; base-uri 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -14,17 +15,12 @@
 </head>
 <body class="admin locked">
 <section class="gate" id="gate">
-  <form class="gate-card" id="loginForm" autocomplete="on">
-    <svg class="logo-mark" viewBox="0 0 48 32" width="56" height="37" aria-hidden="true"><defs><clipPath id="cbclip2"><circle cx="17" cy="16" r="13"/></clipPath></defs><circle class="lg-a" cx="17" cy="16" r="13"/><circle class="lg-b" cx="31" cy="16" r="13"/><circle class="lg-x" cx="31" cy="16" r="13" clip-path="url(#cbclip2)"/></svg>
-    <h1>Dashboard login</h1>
-    <p class="hint">Sign in to write and publish articles.</p>
-    <label class="lbl" for="loginId">ID</label>
-    <input id="loginId" class="input" type="text" autocomplete="username" required>
-    <label class="lbl" for="loginPw">Password</label>
-    <input id="loginPw" class="input" type="password" autocomplete="current-password" required>
-    <label class="check"><input type="checkbox" id="loginKeep"> Keep me signed in on this device</label>
+  <form class="gate-card" id="loginForm" autocomplete="off">
+    <h1>Admin sign in</h1>
+    <label class="lbl" for="loginToken">GitHub access token</label>
+    <input class="input" id="loginToken" type="password" autocomplete="off" required>
+    <p id="loginMsg" role="status"></p>
     <button class="btn full" type="submit">Sign in</button>
-    <p class="form-msg" id="loginMsg" role="alert"></p>
   </form>
 </section>
 <header class="topbar">
@@ -169,14 +165,10 @@
     <input id="setProject" class="input" type="text" placeholder="ChoiceBetween/ChoiceBetween">
     <label class="lbl" for="setBranch">Branch</label>
     <input id="setBranch" class="input" type="text" value="main">
-    <label class="lbl" for="setToken">Access token <em>(GitHub: Contents read and write. GitLab: api)</em></label>
-    <input id="setToken" class="input" type="password" autocomplete="off">
-    <label class="check"><input type="checkbox" id="setRemember"> Remember token on this device</label>
     <div class="dlg-actions"><button class="btn ghost small" value="cancel" formnovalidate>Cancel</button><button class="btn small" value="ok">Save</button></div>
   </form>
 </dialog>
 
-<script src="auth-config.js"></script>
 <script src="auth.js"></script>
 <script src="admin.js"></script>
 </body>

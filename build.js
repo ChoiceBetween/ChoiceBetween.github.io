@@ -131,6 +131,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'content', 'img'), path.join(OUT, 'img'), { recursive: true });
+write('admin/articles.json', JSON.stringify(articles)); // lets the dashboard list existing articles
 
 // ---------- shared bits ----------
 const cats = {};

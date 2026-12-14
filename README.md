@@ -9,15 +9,14 @@ Static comparison site for GitLab Pages. No dependencies, no framework.
    (GitLab works too: `.gitlab-ci.yml` is included.)
 
 ## Dashboard
-Open `/admin/` on your site. Sign in with the ID and password (see below).
+Open `/admin/` on your site. Sign in with your GitHub token.
 - Fields: title, topic, content (links, images, tables), feature image, FAQs, note, related articles on/off.
 - Save draft keeps it in your browser. Publish to site commits it to the repository and the site rebuilds in 1-2 minutes.
 - First time: **Repository settings** > pick GitHub, project `ChoiceBetween/ChoiceBetween`, branch `main`, and a token.
   GitHub token: Settings > Developer settings > Fine-grained tokens, only this repo, permission **Contents: Read and write**.
 
-### Change the login
-`node scripts/set-login.js <id> <password>` then commit `admin/auth-config.js`.
-This login only hides the dashboard screen from visitors. Real protection for publishing is the repository token.
+### Sign in
+The dashboard (live and local) asks for your GitHub token once per tab. Saving and deleting need a token with write access to the repository. No password is stored in the code.
 
 ## Without the dashboard
 Add a JSON file in `content/articles/` (copy the existing one), put images in `content/img/`, push.

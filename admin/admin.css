@@ -77,3 +77,6 @@ body.locked .topbar,body.locked .layout{display:none}
 .gate-card .btn{margin-top:16px}
 .gate-card .lbl{margin-top:12px}
 .form-msg{margin:6px 0 0;color:#C0392B;font-weight:600;min-height:1.3em}
+
+.layout{width:90%;max-width:none;padding-left:0;padding-right:0}
+@media (max-width:760px){.layout{width:92%}}
