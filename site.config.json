@@ -1,0 +1,13 @@
+{
+  "name": "ChoiceBetween",
+  "tagline": "Honest comparisons for people choosing between two good options.",
+  "description": "ChoiceBetween compares popular tools and platforms in plain language and tells you who each one is actually for.",
+  "url": "",
+  "contactEmail": "hello@example.com",
+  "contactEndpoint": "",
+  "categories": {
+    "Website builders": "Platforms for building and running your website.",
+    "Payments": "Ways to get paid online, from checkout to invoices.",
+    "Productivity": "Tools that keep your team and tasks on track."
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="A kanban board with three columns next to a timeline view">
+<rect width="1200" height="630" fill="#F3EEE4"/>
+<circle cx="1090" cy="90" r="160" fill="#F7C95A" opacity=".35"/><circle cx="80" cy="590" r="150" fill="#F26B4F" opacity=".12"/>
+<g transform="translate(70 105)"><rect width="480" height="420" rx="22" fill="#fff" stroke="#16303A" stroke-width="4"/>
+<path d="M0 22a22 22 0 0 1 22-22h436a22 22 0 0 1 22 22v38H0z" fill="#0B6F6E"/><circle cx="32" cy="30" r="8" fill="#FBF8F2"/><circle cx="58" cy="30" r="8" fill="#FBF8F2" opacity=".7"/><circle cx="84" cy="30" r="8" fill="#FBF8F2" opacity=".4"/>
+<g fill="#E3F1EE"><rect x="24" y="84" width="132" height="316" rx="12"/><rect x="174" y="84" width="132" height="316" rx="12"/><rect x="324" y="84" width="132" height="316" rx="12"/></g>
+<g fill="#fff" stroke="#16303A" stroke-width="2.5"><rect x="36" y="104" width="108" height="56" rx="8"/><rect x="36" y="174" width="108" height="56" rx="8"/><rect x="36" y="244" width="108" height="56" rx="8"/><rect x="186" y="104" width="108" height="56" rx="8"/><rect x="186" y="174" width="108" height="56" rx="8"/><rect x="336" y="104" width="108" height="56" rx="8" fill="#0B6F6E"/></g>
+<g fill="#16303A" opacity=".45"><rect x="48" y="120" width="70" height="9" rx="4"/><rect x="48" y="190" width="60" height="9" rx="4"/><rect x="48" y="260" width="76" height="9" rx="4"/><rect x="198" y="120" width="64" height="9" rx="4"/><rect x="198" y="190" width="72" height="9" rx="4"/></g>
+<path d="M376 360l12-14 8 12 16-20" stroke="#0B6F6E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(650 105)"><rect width="480" height="420" rx="22" fill="#fff" stroke="#16303A" stroke-width="4"/>
+<path d="M0 22a22 22 0 0 1 22-22h436a22 22 0 0 1 22 22v38H0z" fill="#F26B4F"/><circle cx="32" cy="30" r="8" fill="#FBF8F2"/><circle cx="58" cy="30" r="8" fill="#FBF8F2" opacity=".7"/><circle cx="84" cy="30" r="8" fill="#FBF8F2" opacity=".4"/>
+<g stroke="#E6DFD2" stroke-width="2"><path d="M150 84v316M230 84v316M310 84v316M390 84v316"/></g>
+<g fill="#16303A" opacity=".5"><rect x="26" y="112" width="96" height="10" rx="5"/><rect x="26" y="170" width="80" height="10" rx="5"/><rect x="26" y="228" width="90" height="10" rx="5"/><rect x="26" y="286" width="70" height="10" rx="5"/><rect x="26" y="344" width="84" height="10" rx="5"/></g>
+<rect x="150" y="104" width="130" height="28" rx="14" fill="#F26B4F"/><rect x="230" y="162" width="150" height="28" rx="14" fill="#0B6F6E"/><rect x="310" y="220" width="130" height="28" rx="14" fill="#F7C95A" stroke="#16303A" stroke-width="2.5"/><rect x="230" y="278" width="100" height="28" rx="14" fill="#F26B4F"/><rect x="390" y="336" width="70" height="28" rx="14" fill="#0B6F6E"/>
+<path d="M280 118q16 0 16 28t-0 16M380 176q16 0 16 30t-70 14" stroke="#16303A" stroke-width="2.5" fill="none" stroke-dasharray="5 5"/></g>
+<g transform="translate(600 315)"><circle r="54" fill="#16303A"/><text y="14" font-family="system-ui,Arial,sans-serif" font-size="42" font-weight="800" fill="#FBF8F2" text-anchor="middle">vs</text></g>
+</svg>
