@@ -3,12 +3,12 @@ const fs=require('fs');
 const rd=(f)=>fs.readFileSync(__dirname+'/'+f,'utf8').trim();
 const out=(a)=>fs.writeFileSync(__dirname+'/../content/articles/'+a.slug+'.json',JSON.stringify(a,null,2)+'\n');
 const wp=JSON.parse(fs.readFileSync(__dirname+'/../content/articles/wordpress-vs-wix-for-beginners.json','utf8'));
-wp.category='Website builders';
+wp.category='Everyday Choices';
 wp.quick={a:{name:'Wix',text:'Your first site, a portfolio or a small business site, with no technical setup.'},b:{name:'WordPress',text:'Blogging, long-term growth and full control over design and SEO.'}};
 out(wp);
 out({
  title:'Stripe vs PayPal: Which Payment Platform Should Online Businesses Consider?',
- slug:'stripe-vs-paypal-for-online-businesses', date:'2026-12-13', category:'Payments',
+ slug:'stripe-vs-paypal-for-online-businesses', date:'2026-12-13', category:'Digital & Technology',
  excerpt:'Stripe suits custom checkouts, subscriptions and platforms. PayPal suits freelancers and shops that want a familiar checkout. Here is how to choose.',
  featureImage:{src:'img/stripe-vs-paypal.svg',alt:'A custom checkout form next to a familiar one-click pay button'},
  quick:{a:{name:'Stripe',text:'Custom checkouts, subscriptions, software and marketplaces.'},b:{name:'PayPal',text:'Freelancers, invoices and a checkout shoppers already know.'}},
@@ -26,7 +26,7 @@ out({
 });
 out({
  title:'Trello vs Asana: Which Project Management Tool Fits Small Teams?',
- slug:'trello-vs-asana-for-small-teams', date:'2026-12-12', category:'Productivity',
+ slug:'trello-vs-asana-for-small-teams', date:'2026-12-12', category:'Business & Lifestyle',
  excerpt:'Trello keeps small teams organized with simple visual boards. Asana adds structure, dependencies and reporting. Here is which one fits your team.',
  featureImage:{src:'img/trello-vs-asana.svg',alt:'A kanban board with three columns next to a timeline view'},
  quick:{a:{name:'Trello',text:'Simple visual boards, small teams and tight budgets.'},b:{name:'Asana',text:'Several projects at once, dependencies and clear reporting.'}},

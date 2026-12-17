@@ -1,13 +1,13 @@
 {
   "name": "ChoiceBetween",
-  "tagline": "Honest comparisons for people choosing between two good options.",
-  "description": "ChoiceBetween compares popular tools and platforms in plain language and tells you who each one is actually for.",
+  "tagline": "The Friendly Decision Maker",
+  "description": "Choosing between two options isn't always easy. We make it simpler with friendly, straightforward comparisons that explain what each option offers, who it's best for and which one makes more sense for your situation.",
   "url": "",
   "contactEmail": "hello@example.com",
   "contactEndpoint": "",
   "categories": {
-    "Website builders": "Platforms for building and running your website.",
-    "Payments": "Ways to get paid online, from checkout to invoices.",
-    "Productivity": "Tools that keep your team and tasks on track."
+    "Everyday Choices": "Products, services, brands, everyday items, popular options and lifestyle comparisons.",
+    "Digital & Technology": "Software, apps, AI tools, websites, platforms, gadgets and online services.",
+    "Business & Lifestyle": "Business tools, professional services, business decisions, work solutions and lifestyle-related comparisons."
   }
 }

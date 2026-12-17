@@ -296,3 +296,6 @@ main>section.wrap:has(.cta-band){padding-top:clamp(56px,6vw,96px)}
 .featured{padding-top:clamp(32px,3.5vw,56px)}
 @media (max-width:760px){.wrap{width:92%}}
 .feature img{max-height:460px;object-fit:contain;background:var(--soft)}
+
+/* smaller size for the longer hero headline */
+.hero h1{font-size:clamp(2.1rem,4vw,3.6rem)}

@@ -72,7 +72,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap foot">
     <a class="brand small" href="${root}">${logoSvg}<span class="wordmark">Choice<span>Between</span></span></a>
-    <p>Plain-language comparisons. Features and prices change, so always check the official site before you buy.</p>
+    <p>The Friendly Decision Maker. Helping people and businesses understand their options through simple, honest and relatable comparisons.</p>
     <p class="foot-links"><a href="${root}">Home</a><a href="${root}blog/">Blog</a><a href="${root}about/">About us</a><a href="${root}contact/">Contact us</a></p>
     <p class="copy">&copy; ${new Date().getFullYear()} ${esc(cfg.name)}</p>
   </div>
@@ -126,8 +126,9 @@ function write(rel, content) {
 }
 
 // ---------- build ----------
-fs.rmSync(OUT, { recursive: true, force: true });
+// empty the folder but keep it: on Windows, removing and re-creating a folder that is open elsewhere fails with EPERM
 fs.mkdirSync(OUT, { recursive: true });
+for (const n of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, n), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'content', 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -139,8 +140,8 @@ for (const a of articles) if (a.category) (cats[a.category] = cats[a.category] |
 const catList = Object.keys(cats);
 const ctaBand = (root) => `
 <section class="wrap"><div class="cta-band">
-  <div><h2>Can't find the comparison you need?</h2><p>Tell us which two options you're stuck between and we'll consider it for a future article.</p></div>
-  <a class="btn light" href="${root}contact/">Suggest a comparison</a>
+  <div><h2>Stuck Between Two Choices?</h2><p>Can't decide between two tools, platforms or services? Tell us what you're comparing. Your suggestion could become our next comparison.</p></div>
+  <a class="btn light" href="${root}contact/">Suggest Your Comparison</a>
 </div></section>`;
 
 // Home
@@ -150,8 +151,8 @@ const ctaBand = (root) => `
   const withQuick = articles.filter((a) => a.quick);
   const verdict = first && first.quick ? `
       <div class="verdict" aria-hidden="true">
-        <p class="v-label">Quick pick</p>
-        <p class="v-title">${esc(first.quick.a.name)} <span>or</span> ${esc(first.quick.b.name)}?</p>
+        <p class="v-label">A Quick Look Before You Decide</p>
+        <p class="v-title">${esc(first.quick.a.name)} <span>vs</span> ${esc(first.quick.b.name)}: Which One Sounds More Like You?</p>
         <div class="v-row a"><b>${esc(first.quick.a.name)}</b><span>${esc(first.quick.a.text)}</span></div>
         <div class="v-row b"><b>${esc(first.quick.b.name)}</b><span>${esc(first.quick.b.text)}</span></div>
       </div>` : '';
@@ -159,12 +160,12 @@ const ctaBand = (root) => `
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">Comparisons that pick a side for you</p>
-      <h1>Two good options.<br><em>One that suits you.</em></h1>
+      <p class="eyebrow">The Friendly Decision Maker</p>
+      <h1>Two choices.<br>Different strengths.<br><em>One that makes sense for you.</em></h1>
       <p class="lead">${esc(cfg.description)}</p>
       <div class="hero-btns">
-        <a class="btn" href="${root}blog/">Browse comparisons</a>
-        <a class="btn ghost" href="#how">How we compare</a>
+        <a class="btn" href="${root}blog/">Explore Your Choices</a>
+        <a class="btn ghost" href="#how">How We Help You Decide</a>
       </div>
       <ul class="stats">
         <li><b>${articles.length}</b><span>in-depth comparisons</span></li>
@@ -180,7 +181,7 @@ const ctaBand = (root) => `
 </section>
 
 ${first ? `<section class="wrap featured">
-  <p class="kicker">Newest comparison</p>
+  <p class="kicker">Fresh From Our Comparison Desk</p>
   <a class="feat-card" href="${root}articles/${esc(first.slug)}/">
     ${first.featureImage && first.featureImage.src ? `<div class="feat-img"><img src="${root}${esc(first.featureImage.src)}" alt=""></div>` : ''}
     <div class="feat-body">
@@ -193,7 +194,7 @@ ${first ? `<section class="wrap featured">
 </section>` : ''}
 
 ${withQuick.length ? `<section class="wrap picks">
-  <div class="sec-head"><h2>Which one are you?</h2><p>Skim the quick picks. Open the full comparison when something sounds like you.</p></div>
+  <div class="sec-head"><h2>Which Option Fits Your Situation?</h2><p>Not everyone needs the same things. Explore our quick recommendations to see which option matches your goals, preferences or business needs.</p></div>
   <div class="pick-grid">${withQuick.map((a) => `
     <a class="pick" href="${root}articles/${esc(a.slug)}/">
       <h3>${esc(a.quick.a.name)} vs ${esc(a.quick.b.name)}</h3>
@@ -205,7 +206,7 @@ ${withQuick.length ? `<section class="wrap picks">
 </section>` : ''}
 
 ${catList.length ? `<section class="wrap topics">
-  <div class="sec-head"><h2>Browse by topic</h2></div>
+  <div class="sec-head"><h2>Explore Choices By Category</h2></div>
   <div class="topic-grid">${catList.map((k, i) => `
     <a class="topic t${i % 3}" href="${root}blog/?cat=${esc(slugify(k))}">
       <span class="count">${cats[k].length}</span>
@@ -217,17 +218,17 @@ ${catList.length ? `<section class="wrap topics">
 
 <section class="how" id="how">
   <div class="wrap">
-    <div class="sec-head"><h2>How we compare</h2><p>Every article follows the same simple path, so you can find what you need fast.</p></div>
+    <div class="sec-head"><h2>How We Help You Make Better Choices</h2><p>We don't believe in complicated comparisons. We look at what actually matters, explain the differences and help you understand which option suits your needs.</p></div>
     <ol class="steps">
-      <li><span class="n">1</span><h3>Start with a straight answer</h3><p>You get the short answer in the first few lines, not after a long introduction.</p></li>
-      <li><span class="n">2</span><h3>Show where they truly differ</h3><p>Setup, cost, flexibility and growth, explained with everyday examples.</p></li>
-      <li><span class="n">3</span><h3>Say who each one suits</h3><p>First-timers, small businesses, growing teams. We tell you which option fits which person.</p></li>
+      <li><span class="n">1</span><h3>First, Get a Clear Answer</h3><p>Nobody wants to read an entire article just to find out which option might be better. We give you the main takeaway upfront.</p></li>
+      <li><span class="n">2</span><h3>Understand What Makes Them Different</h3><p>We explain the important differences, from pricing and features to flexibility and everyday use, without unnecessary technical language.</p></li>
+      <li><span class="n">3</span><h3>Find Out Which One Suits You</h3><p>Some options are better for beginners, others for professionals or growing businesses. We help you understand where you fit and which choice makes more sense.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="wrap listing" id="articles">
-  <div class="sec-head row"><h2>Latest comparisons</h2><a class="more" href="${root}blog/">See all <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="sec-head row"><h2>Recently Compared</h2><a class="more" href="${root}blog/">Explore All Comparisons <span aria-hidden="true">&rarr;</span></a></div>
   ${articles.length ? `<div class="grid">${articles.map((a) => card(a, root)).join('')}</div>` : '<p class="empty-note">New comparisons are on the way.</p>'}
 </section>
 ${ctaBand(root)}`;

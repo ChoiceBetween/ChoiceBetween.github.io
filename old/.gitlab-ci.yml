@@ -1,0 +1,12 @@
+# Builds the site and publishes it with GitLab Pages on every push to the default branch.
+pages:
+  stage: deploy
+  image: node:20-alpine
+  script:
+    - node build.js
+  pages: true
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
